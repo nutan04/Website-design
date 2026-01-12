@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get In Touch</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f3b2d, #020b08 65%);
+  color: #fff;
+  overflow-x: hidden;
+}
+/* ===== HEADER ===== */
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  background:rgba(2,11,8,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(60,255,117,0.15);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo-icon{
+  width:36px;
+  height:36px;
+  background:#4cff2f;
+  color:#020b08;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  font-weight:800;
+}
+
+.logo-text{
+  letter-spacing:.5px;
+}
+
+/* Make space for fixed header */
+.hero{
+  padding-top:120px;
+}
+/* NAV LINKS */
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 12px;
+            transition: .3s ease;
+        }
+
+        /* green bars */
+        .nav-link::before,
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 2px;
+            height: 18px;
+            background: #4cff2f;
+            opacity: 0;
+            transform: translateY(-50%);
+            transition: .3s ease;
+        }
+
+        .nav-link::before {
+            left: 0;
+        }
+
+        .nav-link::after {
+            right: 0;
+        }
+
+        /* hover + active */
+        .nav-link:hover,
+        .nav-link.active {
+            color: #4cff2f;
+        }
+
+        .nav-link:hover::before,
+        .nav-link:hover::after,
+        .nav-link.active::before,
+        .nav-link.active::after {
+            opacity: 1;
+        }
+
+        /* BUTTON */
+        .nav-btn {
+            background: #4cff2f;
+            padding: 14px 32px;
+            border-radius: 999px;
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #020b08;
+            padding: 30px;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .mobile-btn {
+            background: #4cff2f;
+            color: #000;
+            padding: 14px;
+            text-align: center;
+            border-radius: 999px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: #fff;
+            }
+
+            .mobile-menu.show {
+                display: flex;
+            }
+        }
+/* ================= BACKGROUND WAVES ================= */
+.bg-waves {
+  position: fixed;
+  inset: 0;
+  background:
+    repeating-radial-gradient(
+      circle at 20% 30%,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 2px,
+      transparent 14px
+    );
+  opacity: 0.35;
+  z-index: -1;
+}
+
+/* ================= SHARED ANIMATION ================= */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 1.2s ease;
+}
+
+/* ================= HERO ================= */
+.contact-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 160px 20px;
+}
+.hero-inner {
+  max-width: 1000px;
+}
+.contact-tag {
+  color: #4cff2f;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.contact-title {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+.contact-text {
+  font-size: 20px;
+  color: #c9d6d1;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ================= FORM ================= */
+.form-section {
+  padding: 0px 6% 160px;
+  display: flex;
+  justify-content: center;
+}
+.form-card {
+  width: 100%;
+  max-width: 1100px;
+  background: #0f2e27;
+  padding: 60px 60px 70px;
+  clip-path: polygon(0 0, 92% 0, 100% 12%, 100% 100%, 0 100%);
+  border: 1px solid rgba(76,255,47,0.15);
+}
+.form-card h2 {
+  font-size: 42px;
+  margin-bottom: 60px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px 40px;
+}
+.form-group {
+  position: relative;
+}
+.form-group.full {
+  grid-column: 1 / -1;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 14px 0;
+  color: #fff;
+  font-size: 18px;
+  outline: none;
+}
+.form-group textarea {
+  resize: none;
+  height: 90px;
+}
+.form-group label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 18px;
+  color: #c9d6d1;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label {
+  transform: translateY(-22px);
+  font-size: 14px;
+  color: #4cff2f;
+}
+.form-actions {
+  margin-top: 60px;
+}
+.btn-submit {
+  background: #4cff2f;
+  color: #062017;
+  padding: 18px 42px;
+  border-radius: 999px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= FOOTER (APPENDED) ================= */
+.site-footer {
+  padding: 0px 6% 100px;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+}
+.footer-col h3 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+.footer-col p {
+  font-size: 18px;
+  color: #b9cfc6;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 360px;
+}
+.footer-list,
+.footer-links,
+.footer-social {
+  list-style: none;
+}
+.footer-list li,
+.footer-social li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 18px;
+  color: #d4e5df;
+}
+.footer-links li {
+  margin-bottom: 22px;
+}
+.footer-links a {
+  font-size: 18px;
+  color: #d4e5df;
+  text-decoration: none;
+}
+.footer-links a:hover,
+.footer-social li:hover {
+  color: #4cff2f;
+}
+.footer-icon {
+  width: 22px;
+  height: 22px;
+  stroke: #d4e5df;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .contact-title { font-size: 48px; }
+  .form-card { padding: 50px 30px 60px; clip-path: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .footer-container { grid-template-columns: 1fr; gap: 60px; }
+}
+</style>
+</head>
+
+<body>
+
+  <header class="site-header">
+        <div class="nav-container">
+
+            <!-- Logo -->
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="logo-text">FolioWorks</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="nav-links">
+                <a class=" nav-link" href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+                <!-- <a class="nav-link" href="#">News</a>
+                <a class="nav-link" href="#">Pages ▾</a> -->
+            </nav>
+            <!-- CTA -->
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="nav-btn">GET IN TOUCH</a>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                ☰
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+            <a href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+            <a href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+            <a href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+            <a href="#">News</a>
+            <a href="#">Pages</a>
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="mobile-btn">Get In Touch</a>
+        </div>
+    </header>
+
+<div class="bg-waves"></div>
+
+<!-- HERO -->
+<section class="contact-hero fade-up">
+  <div class="hero-inner">
+    <div class="contact-tag">| Get In Touch |</div>
+    <h1 class="contact-title">Let’s Build Something<br>Great Together</h1>
+    <p class="contact-text">
+      Fill out the form below and our team will get back to you shortly.
+      Let’s turn your ideas into impactful results.
+    </p>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section fade-up">
+  <div class="form-card">
+    <h2>Send Us A Message</h2>
+    <form>
+      <div class="form-grid">
+        <div class="form-group">
+          <input type="text" required placeholder=" " />
+          <label>Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" required placeholder=" " />
+          <label>Email</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" required placeholder=" " />
+          <label>Number</label>
+        </div>
+        <div class="form-group">
+          <input type="text" required placeholder=" " />
+          <label>Service</label>
+        </div>
+        <div class="form-group full">
+          <textarea required placeholder=" "></textarea>
+          <label>Message</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-submit">Get In Touch</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>Contact Now</h3>
+      <p>Reach out to us for more information or to start the acquisition process.</p>
+      <ul class="footer-list">
+        <li>📞 +8801960659991</li>
+        <li>📞 +8801600296194</li>
+        <li>✉️ company@email.com</li>
+        <li>📍 2399 Address, New York, NY</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Utilities Link</h3>
+      <p>Essential shortcuts to tools, guides, and resources you may need.</p>
+      <ul class="footer-links">
+        <li><a href="file:///D:/HTML/Arun%20Project/privacypolicy.html">Privacy Policy</a></li>
+        <li><a href="file:///D:/HTML/Arun%20Project/termsandcondition.html">Terms & Condition</a></li>
+        
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Connected Now</h3>
+      <p>Reach out to us for more information or to start the acquisition process.</p>
+      <ul class="footer-social">
+        <li>Facebook</li>
+        <li>LinkedIn</li>
+        <li>Twitter</li>
+        <li>Instagram</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+window.addEventListener("load", () => {
+  document.querySelectorAll(".fade-up").forEach((el, i) => {
+    setTimeout(() => el.classList.add("active"), i * 200);
+  });
+});
+const toggle = document.getElementById("menuToggle");
+        const mobile = document.getElementById("mobileMenu");
+
+        toggle.addEventListener("click", () => {
+            mobile.classList.toggle("show");
+        });
+
+</script>
+
+</body>
+</html>

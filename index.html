@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Who We Are – FolioWorks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, sans-serif;
+    }
+
+    body {
+      background: #0c1f19;
+      color: #fff;
+    }
+
+    /* DOT GRID */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle, rgba(60, 255, 117, .12) 1px, transparent 1px);
+      background-size: 14px 14px;
+      z-index: 0;
+    }
+
+    /* SECTION */
+    .who {
+      padding: 120px 8%;
+      display: flex;
+      gap: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LEFT */
+    .who-left {
+      width: 48%;
+    }
+
+    .who-left h2 {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .who-left p {
+      color: #b9cfc6;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 50px;
+    }
+
+    /* ACCORDION */
+    .who-item {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(80, 255, 160, .15);
+      cursor: pointer;
+    }
+
+    .who-item-title {
+      font-size: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .who-item.active {
+      border-bottom: 2px solid #4cff2f;
+    }
+
+    .who-item-content {
+      color: #b9cfc6;
+      line-height: 1.7;
+      max-width: 560px;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height .5s ease, opacity .3s ease;
+    }
+
+    .who-item.active .who-item-content {
+      max-height: 300px;
+      opacity: 1;
+      margin-top: 20px;
+    }
+
+    /* RIGHT */
+    .who-right {
+      width: 40%;
+      position: relative;
+
+    }
+
+    /* STACKED CARDS */
+    .team-card {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 320px;
+      background: #0f2e27;
+      border: 1px solid rgba(80, 255, 160, .18);
+      padding: 14px 30px 14px;
+      box-shadow: 0 0 40px rgba(60, 255, 117, .15);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: .8s ease;
+    }
+
+    .team-card:nth-child(1) {
+      transform: translate(0, 0);
+      z-index: 3;
+    }
+
+    .team-card:nth-child(2) {
+      transform: translate(40px, 40px);
+      z-index: 2;
+      opacity: .8;
+    }
+
+    .team-card:nth-child(3) {
+      transform: translate(80px, 80px);
+      z-index: 1;
+      opacity: .5;
+    }
+
+    .who.show .team-card {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .who.show .team-card:nth-child(2) {
+      transform: translate(40px, 40px);
+    }
+
+    .who.show .team-card:nth-child(3) {
+      transform: translate(80px, 80px);
+    }
+
+    .team-photo {
+      width: 80%;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      margin-left: 10%;
+    }
+
+    .team-name {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .team-role {
+      color: #4cff2f;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .team-desc {
+      color: #c9d6d1;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .team-arrow {
+      margin-top: 25px;
+      font-size: 28px;
+      display: block;
+    }
+
+    .team-grid-section {
+      padding: 0px 6% 100px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s ease;
+    }
+
+    .team-grid-section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .team-grid-card {
+      background: #0f2e27;
+      border: 1px solid rgba(80, 255, 160, .15);
+      padding: 14px 10px 14px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(60, 255, 117, .12);
+      transition: .5s ease;
+    }
+
+    .team-grid-card:hover {
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: 0 0 70px rgba(60, 255, 117, .35);
+    }
+
+    .team-grid-photo {
+      width: 160px;
+      margin-bottom: 24px;
+      border-radius: 50%;
+      padding: 10px;
+    }
+
+    .team-grid-card h3 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .team-grid-card span {
+      color: #4cff2f;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .team-grid-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #c9d6d1;
+    }
+
+    .team-line {
+      width: 80px;
+      height: 2px;
+      background: #1f4738;
+      margin: 28px auto 20px;
+    }
+
+    .team-arrow {
+      font-size: 28px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="who" id="who">
+
+    <div class="who-left">
+      <h2>Who We Are</h2>
+      <p>
+        We are a team of passionate creatives and designers who believe in the
+        power of design to turn ideas into impactful digital experiences.
+      </p>
+
+      <div class="who-item active">
+        <div class="who-item-title">
+          Creative Showcase <span>×</span>
+        </div>
+        <div class="who-item-content">
+          Our portfolio highlights a wide range of projects that not only showcase creativity
+          but also demonstrate innovation, strategy, and design thinking.
+        </div>
+      </div>
+
+      <div class="who-item">
+        <div class="who-item-title">
+          Diverse Projects <span>+</span>
+        </div>
+        <div class="who-item-content">
+          Our team works across industries delivering diverse creative solutions.
+        </div>
+      </div>
+
+      <div class="who-item">
+        <div class="who-item-title">
+          Proven Impact <span>+</span>
+        </div>
+        <div class="who-item-content">
+          Our designs help brands grow and stand out in competitive markets.
+        </div>
+      </div>
+    </div>
+
+    <div class="who-right">
+
+      <div class="team-card">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/men/32.jpg">
+        <div class="team-name">Jaob Thoson</div>
+        <div class="team-role">UX/UI Designer</div>
+        <div class="team-desc">
+          Building responsive, scalable, and visually stunning websites powered by Webflow.
+        </div>
+        <span class="team-arrow">→</span>
+      </div>
+
+      <div class="team-card">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/men/54.jpg">
+        <div class="team-name">Ethan Miller</div>
+        <div class="team-role">Creative Director</div>
+        <div class="team-desc">
+          Leading brand and visual direction for digital products.
+        </div>
+        <span class="team-arrow">→</span>
+      </div>
+
+      <div class="team-card">
+        <img class="team-photo" src="https://randomuser.me/api/portraits/women/44.jpg">
+        <div class="team-name">Olivia Parker</div>
+        <div class="team-role">Visual Designer</div>
+        <div class="team-desc">
+          Designing beautiful and consistent visual systems.
+        </div>
+        <span class="team-arrow">→</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="team-grid-section" id="team">
+
+    <div class="team-grid">
+
+      <div class="team-grid-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="team-grid-photo">
+        <h3>Ethan Miller</h3>
+        <span>Creative Director</span>
+        <p>Building responsive, scalable, and visually stunning websites powered by Webflow.</p>
+        <div class="team-line"></div>
+        <div class="team-arrow">→</div>
+      </div>
+
+      <div class="team-grid-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="team-grid-photo">
+        <h3>Olivia Parker</h3>
+        <span>Visual Designer</span>
+        <p>Building responsive, scalable, and visually stunning websites powered by Webflow.</p>
+        <div class="team-line"></div>
+        <div class="team-arrow">→</div>
+      </div>
+
+      <div class="team-grid-card">
+        <img src="https://randomuser.me/api/portraits/men/65.jpg" class="team-grid-photo">
+        <h3>Rejaul Karim</h3>
+        <span>Web Developer</span>
+        <p>Building responsive, scalable, and visually stunning websites powered by Webflow.</p>
+        <div class="team-line"></div>
+        <div class="team-arrow">→</div>
+      </div>
+
+      <div class="team-grid-card">
+        <img src="https://randomuser.me/api/portraits/men/12.jpg" class="team-grid-photo">
+        <h3>Noah Ederson</h3>
+        <span>Project Manager</span>
+        <p>Building responsive, scalable, and visually stunning websites powered by Webflow.</p>
+        <div class="team-line"></div>
+        <div class="team-arrow">→</div>
+      </div>
+
+
+
+    </div>
+  </section>
+
+  <script>
+    // + / × accordion
+    document.querySelectorAll(".who-item").forEach(item => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".who-item").forEach(i => {
+          i.classList.remove("active");
+          i.querySelector("span").textContent = "+";
+        });
+        item.classList.add("active");
+        item.querySelector("span").textContent = "×";
+      });
+    });
+
+    // scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("show");
+        }
+      });
+    }, { threshold: .3 });
+
+    observer.observe(document.getElementById("who"));
+    observer.observe(document.getElementById("team"));
+  </script>
+
+</body>
+
+</html>

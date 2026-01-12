@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services Flow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,sans-serif;
+}
+:root{
+  --accent:#4cff2f;
+  --muted:#b9cfc6;
+}
+
+/* ===== HEADER ===== */
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  background:rgba(2,11,8,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(60,255,117,0.15);
+}
+
+.nav-container{
+  max-width:1400px;
+  margin:auto;
+  padding:20px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LOGO */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo-icon{
+  width:36px;
+  height:36px;
+  background:#4cff2f;
+  color:#020b08;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  font-weight:800;
+}
+
+.logo-text{
+  letter-spacing:.5px;
+}
+
+/* Make space for fixed header */
+.hero{
+  padding-top:120px;
+}
+/* NAV LINKS */
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 12px;
+            transition: .3s ease;
+        }
+
+        /* green bars */
+        .nav-link::before,
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 2px;
+            height: 18px;
+            background: #4cff2f;
+            opacity: 0;
+            transform: translateY(-50%);
+            transition: .3s ease;
+        }
+
+        .nav-link::before {
+            left: 0;
+        }
+
+        .nav-link::after {
+            right: 0;
+        }
+
+        /* hover + active */
+        .nav-link:hover,
+        .nav-link.active {
+            color: #4cff2f;
+        }
+
+        .nav-link:hover::before,
+        .nav-link:hover::after,
+        .nav-link.active::before,
+        .nav-link.active::after {
+            opacity: 1;
+        }
+
+        /* BUTTON */
+        .nav-btn {
+            background: #4cff2f;
+            padding: 14px 32px;
+            border-radius: 999px;
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #020b08;
+            padding: 30px;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .mobile-btn {
+            background: #4cff2f;
+            color: #000;
+            padding: 14px;
+            text-align: center;
+            border-radius: 999px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: #fff;
+            }
+
+            .mobile-menu.show {
+                display: flex;
+            }
+        }
+
+body{
+  background: radial-gradient(circle at top left,#0f3b2d,#020b08 70%);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ===== HERO BACKGROUND ===== */
+.bg-waves{
+  position:fixed;
+  inset:0;
+  background:
+    repeating-radial-gradient(
+      circle at 20% 30%,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 2px,
+      transparent 14px
+    );
+  z-index:-2;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:160px 20px;
+}
+
+.hero-inner{
+  max-width:1000px;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.hero-tag{
+  color:#4cff2f;
+  margin-bottom:22px;
+  display:inline-block;
+  font-weight:600;
+}
+
+.hero-title{
+  font-size:72px;
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:28px;
+}
+
+.hero-text{
+  color:#c9d6d1;
+  font-size:20px;
+  max-width:760px;
+  margin:auto;
+  line-height:1.7;
+}
+
+/* ===== FLOW BACKGROUND ===== */
+.flow-section{
+  padding:140px 6%;
+  position:relative;
+  background:#0c1f19;
+}
+
+/* Dense green dots */
+.flow-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle, rgba(60,255,117,0.22) 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.35;
+  z-index:0;
+}
+
+.flow-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px 30px;
+}
+
+/* ===== CARD ===== */
+/* .flow-card{
+  background:#0f2e27;
+  padding:42px;
+  border:1px solid rgba(60,255,117,.15);
+  clip-path:polygon(0 0, 80% 0, 100% 40%, 100% 100%, 0 100%);
+} */
+
+.flow-card{
+    position: relative;
+    background:#0f2e27;
+    padding:42px;
+    color:white;
+
+    clip-path: polygon(0 0, 80% 0, 100% 40%, 100% 100%, 0 100%);
+}
+
+/* POLYGON BORDER */
+.flow-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,#2a4b34,#22352d);
+    clip-path: polygon(0 0, 80% 0, 100% 40%, 100% 100%, 0 100%);
+    z-index:-1;
+    padding:1.5px;           /* border thickness */
+}
+
+/* inner fill */
+.flow-card::after{
+    content:"";
+    position:absolute;
+    inset:1.5px;
+    background:#0f2e27;
+    clip-path: polygon(0 0, 80% 0, 100% 40%, 100% 100%, 0 100%);
+    z-index:-1;
+}
+
+.flow-card h3{
+  font-size:26px;
+  margin-bottom:18px;
+  transition:.35s ease;
+}
+
+.flow-card p{
+  color:#c9d6d1;
+  line-height:1.6;
+}
+
+/* hover → heading only */
+.flow-item:hover .flow-card h3{
+  color:#4cff2f;
+}
+
+/* ===== FLOW ITEM ===== */
+.flow-item{
+  position:relative;
+}
+
+/* ===== ARROW ===== */
+.flow-arrow{
+  position:absolute;
+  right:0px;
+  top:15%;
+  width:70px;
+  height:2px;
+  background:#ffffff;
+  transform:translateY(-50%);
+  transition:.35s ease;
+}
+
+.flow-arrow::after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:-6px;
+  width:12px;
+  height:12px;
+  border-right:2px solid #fff;
+  border-bottom:2px solid #fff;
+  transform:rotate(-45deg);
+  transition:.35s ease;
+}
+
+/* hover arrow */
+.flow-item:hover .flow-arrow{
+  background:#4cff2f;
+  transform:translate(8px,-50%);
+}
+
+.flow-item:hover .flow-arrow::after{
+  border-color:#4cff2f;
+}
+
+/* hide arrow on last column */
+.flow-item:nth-child(3n) .flow-arrow{
+  display:none;
+}
+
+/* ================= FOOTER (APPENDED) ================= */
+.site-footer {
+  padding: 0px 6% 100px;
+  position:relative;
+  background:#0c1f19;
+}
+/* Dense green dots */
+.site-footer::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle, rgba(60,255,117,0.22) 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.35;
+  z-index:0;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+}
+.footer-col h3 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+.footer-col p {
+  font-size: 18px;
+  color: #b9cfc6;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  max-width: 360px;
+}
+.footer-list,
+.footer-links,
+.footer-social {
+  list-style: none;
+}
+.footer-list li,
+.footer-social li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 18px;
+  color: #d4e5df;
+}
+.footer-links li {
+  margin-bottom: 22px;
+}
+.footer-links a {
+  font-size: 18px;
+  color: #d4e5df;
+  text-decoration: none;
+}
+.footer-links a:hover,
+.footer-social li:hover {
+  color: #4cff2f;
+}
+.footer-icon {
+  width: 22px;
+  height: 22px;
+  stroke: #d4e5df;
+}
+
+/* ================= CTA ================= */
+.cta-section {
+  /* margin-top: 140px; */
+  padding: 140px 6%;
+   background:#0c1f19;
+   position:relative;
+}
+.cta-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle, rgba(60,255,117,0.22) 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.35;
+  z-index:0;
+}
+
+.cta-wrapper {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.cta-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 320px;
+  clip-path: polygon(0 0,70% 0,100% 50%,100% 100%,88% 100%,0 100%);
+  overflow: hidden;
+}
+
+.cta-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-content h2 {
+  font-size: 46px;
+  margin-bottom: 22px;
+  line-height: 1.2;
+}
+
+.cta-content p {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  margin-top: 34px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #0a1f18;
+  padding: 18px 36px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-outline {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 18px 36px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #0a1f18;
+}
+/* ================= WEBFLOW WORK PROCESS ================= */
+
+.work-process{
+  padding:0px 6%;
+  background:#0c1f19;
+  position:relative;
+}
+
+.work-process::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle, rgba(60,255,117,.22) 1px, transparent 1px);
+  background-size:14px 14px;
+  opacity:.35;
+  z-index:0;
+}
+
+.work-process-inner{
+  position:relative;
+  z-index:1;
+}
+
+.work-process-head{
+  text-align:center;
+  max-width:900px;
+  margin:0 auto 100px;
+}
+
+.work-process-head h2{
+  font-size:56px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.work-process-head p{
+  font-size:20px;
+  color:#c9d6d1;
+  line-height:1.6;
+}
+
+.work-process-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:60px;
+  position:relative;
+}
+
+.work-step{
+  position:relative;
+}
+
+/* arrows between cards */
+.work-step:not(:last-child)::after{
+  content:"→";
+  position:absolute;
+  right:-50px;
+  top:100px;
+  font-size:46px;
+  color:#ffffff;
+}
+
+/* card */
+.work-card{
+  position:relative;
+  background:#0f2e27;
+  padding:60px 50px 120px;
+  min-height:520px;
+  clip-path: polygon(0 0,85% 0,100% 15%,100% 100%,0 100%);
+}
+
+/* polygon border */
+.work-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#26382c,#16402f);
+  clip-path: polygon(0 0,85% 0,100% 15%,100% 100%,0 100%);
+  z-index:-1;
+  padding:1.5px;
+}
+
+.work-card::after{
+  content:"";
+  position:absolute;
+  inset:1.5px;
+  background:#0f2e27;
+  clip-path: polygon(0 0,85% 0,100% 15%,100% 100%,0 100%);
+  z-index:-1;
+}
+
+.work-card h3{
+  font-size:36px;
+  margin-bottom:30px;
+}
+
+.work-card ul{
+  list-style:none;
+}
+
+.work-card li{
+  display:flex;
+  gap:14px;
+  margin-bottom:20px;
+  font-size:18px;
+  color:#d4e5df;
+}
+
+.work-card li::before{
+  content:"▶";
+  color:#457d3e;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-title{font-size:48px}
+  .flow-grid{grid-template-columns:1fr}
+  .flow-arrow{display:none}
+  .footer-container { grid-template-columns: 1fr; gap: 60px}
+}
+.bg-waves,
+.flow-section::before,
+.cta-section::before,
+.site-footer::before{
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+  <header class="site-header">
+        <div class="nav-container">
+
+            <!-- Logo -->
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="logo-text">FolioWorks</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="nav-links">
+                <a class=" nav-link" href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+                <a class="nav-link active" href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+                <!-- <a class="nav-link" href="#">News</a>
+                <a class="nav-link" href="#">Pages ▾</a> -->
+            </nav>
+            <!-- CTA -->
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="nav-btn">GET IN TOUCH</a>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                ☰
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+            <a href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+            <a href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+            <a href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+            <a href="#">News</a>
+            <a href="#">Pages</a>
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="mobile-btn">Get In Touch</a>
+        </div>
+    </header>
+
+<div class="bg-waves"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner" id="hero">
+    <div class="hero-tag">| Services |</div>
+    <h1 class="hero-title">Showcasing Our Best Creative Works & Projects</h1>
+    <p class="hero-text">
+     From websites to branding, our portfolio reflects innovation, precision, and a passion for creating digital excellence.
+    </p>
+    <div class="cta-buttons" style="margin-left: 40%;">
+        <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="btn-primary">Start a Project</a>
+      </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow-section">
+  <div class="flow-grid">
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>E-Commerce Web Solutions</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+      </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Branding Identity and Design</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Creative Assets and Graphics</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Web Design Development</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Prototyping and Wireframing</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Landing Page Visual Design</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Web Design Development</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Prototyping and Wireframing</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+      <span class="flow-arrow"></span>
+    </div>
+
+    <div class="flow-item">
+      <a href="file:///D:/HTML/Arun%20Project/servicedetails.html" style="text-decoration: none;">
+      <div class="flow-card">
+        <h3>Landing Page Visual Design</h3>
+        <p>Dummy content – replace later.</p>
+      </div>
+    </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WORK PROCESS ================= -->
+<section class="work-process">
+  <div class="work-process-inner">
+
+    <div class="work-process-head">
+      <h2>Our Proven Work Process</h2>
+      <p>
+        Our proven workflow ensures every project is handled with
+        strategy, precision, and innovation.
+      </p>
+    </div>
+
+    <div class="work-process-grid">
+
+      <div class="work-step">
+        <div class="work-card">
+          <h3>Research & Strategy</h3>
+          <ul>
+            <li>Understand Client Needs</li>
+            <li>Analyze Market Trends</li>
+            <li>Brainstorm Creative Ideas</li>
+            <li>Define Clear Goals</li>
+            <li>Plan Project Roadmap</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-step">
+        <div class="work-card">
+          <h3>Design & Development</h3>
+          <ul>
+            <li>Wireframe & Prototype</li>
+            <li>UI/UX with Figma</li>
+            <li>Visual Identity Design</li>
+            <li>Responsive Development</li>
+            <li>Iteration and Feedback and Needs</li>
+            
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-step">
+        <div class="work-card">
+          <h3>Launch & Growth</h3>
+          <ul>
+            <li>Final Quality Testing</li>
+            <li>Timely Project Delivery</li>
+            <li>Training Documentation</li>
+            <li>Client Assets Promotion</li>
+            <li>Support and Scaling</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-wrapper">
+    <div class="cta-image">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+    </div>
+
+    <div class="cta-content">
+      <h2>Let’s Build Something<br>Amazing Together</h2>
+      <p>
+        From websites to branding — we help businesses grow with creativity
+        and strategy. Our digital experiences are designed to perform.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="btn-primary">Start a Project</a>
+        <a href="file:///D:/HTML/Arun%20Project/service.html" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>Contact Now</h3>
+      <p>Reach out to us for more information or to start the acquisition process.</p>
+      <ul class="footer-list">
+        <li>📞 +8801960659991</li>
+        <li>📞 +8801600296194</li>
+        <li>✉️ company@email.com</li>
+        <li>📍 2399 Address, New York, NY</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Utilities Link</h3>
+      <p>Essential shortcuts to tools, guides, and resources you may need.</p>
+      <ul class="footer-links">
+        <li><a href="file:///D:/HTML/Arun%20Project/privacypolicy.html">Privacy Policy</a></li>
+        <li><a href="file:///D:/HTML/Arun%20Project/termsandcondition.html">Terms & Condition</a></li>
+        
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Connected Now</h3>
+      <p>Reach out to us for more information or to start the acquisition process.</p>
+      <ul class="footer-social">
+        <li>Facebook</li>
+        <li>LinkedIn</li>
+        <li>Twitter</li>
+        <li>Instagram</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+
+<script>
+window.addEventListener("load",()=>{
+  const hero=document.getElementById("hero");
+  hero.style.opacity="1";
+  hero.style.transform="translateY(0)";
+  hero.style.transition="1.2s ease";
+});
+const toggle = document.getElementById("menuToggle");
+        const mobile = document.getElementById("mobileMenu");
+
+        toggle.addEventListener("click", () => {
+            mobile.classList.toggle("show");
+        });
+
+</script>
+
+</body>
+</html>

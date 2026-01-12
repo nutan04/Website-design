@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Details</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #4cff2f;
+            --muted: #c9d6d1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* MAIN BACKGROUND */
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #0f3b2d, #020b08 65%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: linear-gradient(90deg, #000, #00150c);
+            border-bottom: 1px solid rgba(60, 255, 117, .2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: #4cff2f;
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* NAV LINKS */
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+
+
+        .nav-link {
+            position: relative;
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 6px 12px;
+            transition: .3s ease;
+        }
+
+        /* green bars */
+        .nav-link::before,
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 2px;
+            height: 18px;
+            background: #4cff2f;
+            opacity: 0;
+            transform: translateY(-50%);
+            transition: .3s ease;
+        }
+
+        .nav-link::before {
+            left: 0;
+        }
+
+        .nav-link::after {
+            right: 0;
+        }
+
+        /* hover + active */
+        .nav-link:hover,
+        .nav-link.active {
+            color: #4cff2f;
+        }
+
+        .nav-link:hover::before,
+        .nav-link:hover::after,
+        .nav-link.active::before,
+        .nav-link.active::after {
+            opacity: 1;
+        }
+
+        /* BUTTON */
+        .nav-btn {
+            background: #4cff2f;
+            padding: 14px 32px;
+            border-radius: 999px;
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* MOBILE */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: #020b08;
+            padding: 30px;
+            gap: 20px;
+        }
+
+        .mobile-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .mobile-btn {
+            background: #4cff2f;
+            color: #000;
+            padding: 14px;
+            text-align: center;
+            border-radius: 999px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+
+            .nav-links,
+            .nav-btn {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                color: #fff;
+            }
+
+            .mobile-menu.show {
+                display: flex;
+            }
+        }
+
+
+        /* WAVES FOR FULL PAGE */
+        .bg-waves {
+            position: fixed;
+            inset: 0;
+            background:
+                repeating-radial-gradient(circle at 20% 30%,
+                    rgba(255, 255, 255, 0.04) 0px,
+                    rgba(255, 255, 255, 0.04) 1px,
+                    transparent 2px,
+                    transparent 14px);
+            opacity: .35;
+            z-index: -2;
+        }
+
+        /* HERO */
+        .contact-hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 160px 20px;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .contact-tag {
+            margin-bottom: 26px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4cff2f;
+        }
+
+        .contact-title {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 28px;
+        }
+
+        .contact-text {
+            font-size: 20px;
+            color: #c9d6d1;
+            max-width: 760px;
+            line-height: 1.7;
+        }
+
+        /* IMAGE */
+        .service-image {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            padding: 10px 40px;
+        }
+
+        /* SERVICE CONTENT */
+        .service-content {
+            padding: 140px 6% 0px;
+            position: relative;
+        }
+
+        /* Grid overlay */
+        .service-content::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: .3;
+            z-index: 0;
+        }
+
+        .service-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .service-intro,
+        .service-text {
+            color: #c9d6d1;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 760px;
+        }
+
+        .service-intro {
+            margin-bottom: 80px;
+        }
+
+        .service-text {
+            margin-bottom: 30px;
+        }
+
+        .service-wrap h2 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-bottom: 120px;
+        }
+
+        .service-list li {
+            font-size: 18px;
+            color: #c9d6d1;
+            margin-bottom: 14px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .service-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4cff2f;
+        }
+
+        .service-footer-title {
+            font-size: 64px;
+            font-weight: 900;
+        }
+
+        /* ================= FOOTER (APPENDED) ================= */
+        .site-footer {
+            padding: 0px 6% 100px;
+            position: relative;
+            background: #0c1f19;
+        }
+
+        /* Dense green dots */
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle, rgba(60, 255, 117, 0.22) 1px, transparent 1px);
+            background-size: 14px 14px;
+            opacity: .35;
+            z-index: 0;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 80px;
+        }
+
+        .footer-col h3 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 18px;
+            color: #b9cfc6;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 360px;
+        }
+
+        .footer-list,
+        .footer-links,
+        .footer-social {
+            list-style: none;
+        }
+
+        .footer-list li,
+        .footer-social li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+            font-size: 18px;
+            color: #d4e5df;
+        }
+
+        .footer-links li {
+            margin-bottom: 22px;
+        }
+
+        .footer-links a {
+            font-size: 18px;
+            color: #d4e5df;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover,
+        .footer-social li:hover {
+            color: #4cff2f;
+        }
+
+        .footer-icon {
+            width: 22px;
+            height: 22px;
+            stroke: #d4e5df;
+        }
+
+        /* ================= CTA ================= */
+        .cta-section {
+            /* margin-top: 140px; */
+            padding: 140px 6%;
+            background: #0c1f19;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle, rgba(60, 255, 117, 0.22) 1px, transparent 1px);
+            background-size: 14px 14px;
+            opacity: .35;
+            z-index: 0;
+        }
+
+        .cta-wrapper {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .cta-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            max-height: 320px;
+            clip-path: polygon(0 0, 70% 0, 100% 50%, 100% 100%, 88% 100%, 0 100%);
+            overflow: hidden;
+        }
+
+        .cta-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cta-content h2 {
+            font-size: 46px;
+            margin-bottom: 22px;
+            line-height: 1.2;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            margin-top: 34px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0a1f18;
+            padding: 18px 36px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 18px 36px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #0a1f18;
+        }
+
+        /* responsive */
+        @media(max-width:900px) {
+            .contact-title {
+                font-size: 48px
+            }
+        }
+
+        .bg-waves,
+        .flow-section::before,
+        .cta-section::before,
+        .site-footer::before {
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="nav-container">
+
+            <!-- Logo -->
+            <div class="logo">
+                <span class="logo-icon">F</span>
+                <span class="logo-text">FolioWorks</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav class="nav-links">
+                <a class=" nav-link" href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+                <a class="nav-link" href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+                <!-- <a class="nav-link" href="#">News</a>
+                <a class="nav-link" href="#">Pages ▾</a> -->
+            </nav>
+            <!-- CTA -->
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="nav-btn">GET IN TOUCH</a>
+
+            <!-- Mobile Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                ☰
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="file:///D:/HTML/Arun%20Project/home.html">Home</a>
+            <a href="file:///D:/HTML/Arun%20Project/About%20Part/index.html">About</a>
+            <a href="file:///D:/HTML/Arun%20Project/project.html">Project</a>
+            <a href="file:///D:/HTML/Arun%20Project/service.html">Services</a>
+            <a href="#">News</a>
+            <a href="#">Pages</a>
+            <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="mobile-btn">Get In Touch</a>
+        </div>
+    </header>
+
+
+    <div class="bg-waves"></div>
+
+    <!-- HERO -->
+    <section class="contact-hero" id="contactHero">
+        <div class="contact-tag">| Project Details |</div>
+        <h1 class="contact-title">Prototyping and <br> Wireframing</h1>
+        <p class="contact-text">We craft brand identities that reflect your vision and create designs that connect with
+            your audience.</p>
+    </section>
+
+    <section class="service-image">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+    </section>
+
+    <section class="service-content">
+        <div class="service-wrap">
+            <p class="service-intro">Branding is more than just a logo or a set of colors — it’s the identity that
+                defines your business and shapes how people perceive it. A strong brand builds trust, creates
+                recognition, and sets you apart from competitors. It helps customers connect emotionally with your
+                business, making them more likely to stay loyal and recommend your products or services. For every
+                business, big or small, strong branding is the foundation of long-term growth and success.
+
+                Strong branding gives your business a unique identity that builds trust and recognition. It helps you
+                stand out, connect with customers, and create loyalty that drives long-term success.</p>
+            <h2>Key Features</h2>
+            <p class="service-text">We focus on essential elements...</p>
+            <ul class="service-list">
+                <li>Clear layouts</li>
+                <li>Compelling visuals</li>
+                <li>Optimized conversions</li>
+                <li>Mobile responsive</li>
+            </ul>
+            <h2 class="service-footer-title">Design That Engages</h2>
+            <p class="service-text">We focus on essential elements...</p>
+            <ul class="service-list">
+                <li>Clear layouts</li>
+                <li>Compelling visuals</li>
+                <li>Optimized conversions</li>
+                <li>Mobile responsive</li>
+            </ul>
+        </div>
+    </section>
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-wrapper">
+            <div class="cta-image">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+            </div>
+
+            <div class="cta-content">
+                <h2>Let’s Build Something<br>Amazing Together</h2>
+                <p>
+                    From websites to branding — we help businesses grow with creativity
+                    and strategy. Our digital experiences are designed to perform.
+                </p>
+
+                <div class="cta-buttons">
+                    <a href="file:///D:/HTML/Arun%20Project/projectgetintouch%20.html" class="btn-primary">Start a
+                        Project</a>
+                    <a href="file:///D:/HTML/Arun%20Project/service.html" class="btn-outline">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-col">
+                <h3>Contact Now</h3>
+                <p>Reach out to us for more information or to start the acquisition process.</p>
+                <ul class="footer-list">
+                    <li>📞 +8801960659991</li>
+                    <li>📞 +8801600296194</li>
+                    <li>✉️ company@email.com</li>
+                    <li>📍 2399 Address, New York, NY</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Utilities Link</h3>
+                <p>Essential shortcuts to tools, guides, and resources you may need.</p>
+                <ul class="footer-links">
+                    <li><a href="file:///D:/HTML/Arun%20Project/privacypolicy.html">Privacy Policy</a></li>
+                    <li><a href="file:///D:/HTML/Arun%20Project/termsandcondition.html">Terms & Condition</a></li>
+                    <li><a href="#">Style Guide</a></li>
+                    <li><a href="#">Changelog</a></li>
+                    <li><a href="#">License</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Connected Now</h3>
+                <p>Reach out to us for more information or to start the acquisition process.</p>
+                <ul class="footer-social">
+                    <li>Facebook</li>
+                    <li>LinkedIn</li>
+                    <li>Twitter</li>
+                    <li>Instagram</li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener("load", () => {
+            const hero = document.getElementById("contactHero");
+            hero.style.opacity = "1";
+            hero.style.transform = "translateY(0)";
+            hero.style.transition = "1.2s ease";
+        });
+
+        const toggle = document.getElementById("menuToggle");
+        const mobile = document.getElementById("mobileMenu");
+
+        toggle.addEventListener("click", () => {
+            mobile.classList.toggle("show");
+        });
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get In Touch</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #0f3b2d, #020b08 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ================= ABSTRACT WAVE BACKGROUND ================= */
+.bg-waves {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(
+      circle at 20% 30%,
+      rgba(255,255,255,0.04) 0px,
+      rgba(255,255,255,0.04) 1px,
+      transparent 2px,
+      transparent 14px
+    );
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* ================= CONTENT ================= */
+.contact-hero {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  padding: 0 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.contact-tag {
+  display: inline-block;
+  margin-bottom: 26px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #4cff2f;
+  letter-spacing: 1px;
+}
+
+.contact-title {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.contact-text {
+  font-size: 20px;
+  color: #c9d6d1;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .contact-title {
+    font-size: 48px;
+  }
+
+  .contact-text {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-waves"></div>
+
+<!-- CONTENT -->
+<section class="contact-hero" id="contactHero">
+  <div class="contact-tag">| Service Details |</div>
+
+  <h1 class="contact-title">
+   Prototyping and <br> Wireframing
+  </h1>
+
+  <p class="contact-text">
+    We craft bran identities that reflect your vision and create designs that connect with your audience.
+  </p>
+</section>
+
+<script>
+/* Smooth fade-in animation */
+window.addEventListener("load", () => {
+  const hero = document.getElementById("contactHero");
+  hero.style.opacity = "1";
+  hero.style.transform = "translateY(0)";
+  hero.style.transition = "all 1.2s ease";
+});
+</script>
+
+</body>
+</html>

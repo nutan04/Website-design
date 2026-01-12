@@ -1,0 +1,99 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #111, #0a0a0a);
+  color: #fff;
+}
+
+/* SECTION */
+.who-we-are {
+  min-height: 100vh;
+  padding: 160px 120px;
+}
+
+/* LAYOUT */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+/* LEFT */
+.label {
+  color: #9cff1a;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.left h1 {
+  font-size: 72px;
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 28px 0 48px;
+}
+
+.left p {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #b5b5b5;
+}
+
+/* RIGHT */
+.right {
+  position: relative;
+  height: 420px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* CARD */
+.card {
+  position: absolute;
+  width: 420px;
+  padding: 36px;
+  border-radius: 22px;
+  background: rgba(30, 30, 30, 0.95);
+  box-shadow: 0 40px 90px rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cfcfcf;
+}
+
+/* BACK STACK */
+.card.behind {
+  opacity: 0.2;
+  filter: blur(2px);
+}
+
+.card.behind:nth-child(2) {
+  top: 26px;
+}
+
+.card.behind:nth-child(3) {
+  top: 52px;
+}
+
+/* ACTIVE */
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
